@@ -1,0 +1,25 @@
+services:
+  db:
+    image: postgres:15 
+    container_name: pg-books 
+    restart: always 
+    environment:
+      POSTGRES_USER: user 
+      POSTGRES_PASSWORD: pass 
+      POSTGRES_DB: books_db 
+    ports:
+      - "5432:5432" 
+    volumes:
+      - pg_data:/var/lib/postgresql/data 
+  
+  adminer:
+    image: adminer 
+    container_name: adminer 
+    restart: always 
+    ports:
+      - "8080:8080" 
+    depends_on:
+      - db 
+
+volumes:
+  pg_data: 
